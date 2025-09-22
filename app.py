@@ -1,6 +1,7 @@
 from flask import Flask, request, jsonify
 import joblib
 import numpy as np
+import os
 
 # Initialize Flask app
 app = Flask(__name__)
@@ -23,12 +24,12 @@ DISASTER_TYPE_MAP = {
     8: "Wildfire",
     9: "Storm",
     10: "Other"
-    # Add rest if your dataset has more than 10 classes
+    # Add more if needed
 }
 
 @app.route("/")
 def home():
-    return "Disaster Prediction API is running!"
+    return "🌍 Disaster Prediction API is running!"
 
 @app.route("/predict", methods=["POST"])
 def predict():
@@ -57,4 +58,6 @@ def predict():
         return jsonify({"error": str(e)})
 
 if __name__ == "__main__":
-    app.run(debug=True, host="0.0.0.0", port=5000)
+    # Use Render's port if available, else default to 5000
+    port = int(os.environ.get("PORT", 5000))
+    app.run(debug=False, host="0.0.0.0", port=port)
